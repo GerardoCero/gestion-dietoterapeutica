@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section>
+    <div class="card p-5 border-2 border-dark rounded-0 shadow-sm">
+        <h2 class="fw-bold mb-4 text-uppercase" style="letter-spacing: -1px;"
+            th:text="${paciente.idPaciente != null ? 'Edición de Expediente' : 'Ingreso de Nuevo Paciente'}">
+            Registro de Paciente
+        </h2>
+
+        <form th:action="@{/pacientes/guardar}" th:object="${paciente}" method="post">
+
+            <input type="hidden" th:field="*{idPaciente}" />
+
+            <input type="hidden" name="idIngreso" th:value="${ingreso.idIngreso}" />
+
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <label class="form-label fw-bold small">NOMBRE COMPLETO DEL PACIENTE</label>
+                    <input type="text" th:field="*{nombrePaciente}"
+                           class="form-control border-2 border-dark rounded-0"
+                           placeholder="Ej. Luis Gerardo Baltazar" required>
+                </div>
+            </div>
+
+            <div class="row bg-light p-4 mb-4 mx-0 border-start border-5 border-dark">
+                <p class="small fw-bold mb-3 text-muted text-uppercase">Logística y Ubicación Hospitalaria</p>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label small fw-semibold">PISO / ALA</label>
+                    <input type="text" name="piso" th:value="${ingreso.piso}"
+                           class="form-control border-2 border-dark rounded-0" placeholder="Ej. Piso 1 - Medicina Interna">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label small fw-semibold">NÚMERO DE CAMA</label>
+                    <input type="text" name="cama" th:value="${ingreso.cama}"
+                           class="form-control border-2 border-dark rounded-0" placeholder="Ej. 104-B">
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small fw-semibold">RESTRICCIÓN / ALERGIA (OPCIONAL)</label>
+                    <input type="text" name="alergiaDescripcion"
+                           class="form-control border-2 border-dark rounded-0"
+                           placeholder="Ej. Alergia a la lactosa, Diabetes Tipo 2...">
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-5">
+                <a href="/pacientes/lista" class="text-dark small fw-bold text-decoration-none">← CANCELAR Y VOLVER</a>
+                <button type="submit" class="btn btn-primary px-5 py-2 text-uppercase fw-bold"
+                        th:text="${paciente.idPaciente != null ? 'Guardar Cambios' : 'Finalizar Registro'}">
+                    Confirmar
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

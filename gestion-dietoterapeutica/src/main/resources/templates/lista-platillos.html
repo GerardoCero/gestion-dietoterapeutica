@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0 text-uppercase" style="letter-spacing: -1px;">Recetario Hospitalario</h2>
+    <a th:href="@{/platillos/nuevo}" class="btn btn-primary px-4">AGREGAR PLATILLO</a>
+  </div>
+
+  <div class="card shadow-sm border-2 border-dark rounded-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+      <tr>
+        <th class="py-3 px-4">PLATILLO</th>
+        <th class="py-3">CALORÍAS</th>
+        <th class="py-3 text-center">ACCIONES</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="p : ${platillos}">
+        <td class="py-3 px-4 fw-bold" th:text="${p.nombrePlatillo}">Platillo</td>
+        <td class="py-3" th:text="${p.caloriasBase + ' kcal'}">0 kcal</td>
+        <td class="text-center">
+          <a th:href="@{/platillos/eliminar/{id}(id=${p.idPlatillo})}"
+             class="btn btn-link text-danger p-0 fw-bold text-decoration-none"
+             onclick="return confirm('¿Eliminar esta receta del sistema?')">ELIMINAR</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</body>
+</html>

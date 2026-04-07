@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold m-0">CONTROL DE PACIENTES</h2>
+        <a href="/pacientes/nuevo" class="btn btn-primary">NUEVO REGISTRO</a>
+    </div>
+
+    <div th:if="${param.eliminado}" class="alert alert-success py-2 small">Registro eliminado correctamente.</div>
+    <div th:if="${param.error_integridad}" class="alert alert-danger py-2 small">No se puede eliminar: el paciente tiene registros vinculados activos.</div>
+
+    <div class="card">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+            <tr>
+                <th class="py-3 px-4">NOMBRE DEL PACIENTE</th>
+                <th class="py-3 text-center">ACCIONES</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(pacientes)}">
+                <td colspan="2" class="text-center py-5 text-muted">No hay pacientes registrados aún.</td>
+            </tr>
+            <tr th:each="p : ${pacientes}">
+                <td class="py-3 px-4 fw-semibold" th:text="${p.nombrePaciente}">Nombre</td>
+                <td class="text-center">
+                    <div class="btn-group" role="group">
+                        <a th:href="@{/pacientes/exportar/{id}(id=${p.idPaciente})}"
+                           class="btn btn-outline-dark btn-sm">XML</a>
+
+                        <a th:href="@{/pacientes/editar/{id}(id=${p.idPaciente})}"
+                           class="btn btn-outline-primary btn-sm">EDITAR</a>
+
+                        <a th:href="@{/pacientes/eliminar/{id}(id=${p.idPaciente})}"
+                           class="btn btn-outline-danger btn-sm"
+                           onclick="return confirm('¿Está seguro de eliminar este expediente? Esta acción no se puede deshacer.')">
+                            ELIMINAR
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

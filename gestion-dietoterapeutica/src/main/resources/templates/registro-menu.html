@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section>
+    <div class="card p-5 border-2 border-dark rounded-0 shadow-sm">
+        <h2 class="fw-bold mb-4 text-uppercase" style="letter-spacing: -1px;">Nueva Asignación Dietética</h2>
+
+        <form th:action="@{/menus/guardar}" th:object="${asignacion}" method="post">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <label class="form-label small fw-bold">SELECCIONAR PACIENTE</label>
+                    <select th:field="*{ingreso}" class="form-select border-2 border-dark rounded-0" required>
+                        <option value="" disabled selected>Elija un paciente...</option>
+                        <option th:each="ing : ${todosLosIngresos}"
+                                th:value="${ing.idIngreso}"
+                                th:text="${ing.paciente.nombrePaciente + ' (Cama ' + ing.cama + ')'}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label small fw-bold">SELECCIONAR PLATILLO</label>
+                    <select th:field="*{platillo}" class="form-select border-2 border-dark rounded-0" required>
+                        <option value="" disabled selected>Elija una dieta...</option>
+                        <option th:each="p : ${todosLosPlatillos}"
+                                th:value="${p.idPlatillo}"
+                                th:text="${p.nombrePlatillo}">
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <label class="form-label small fw-bold">TURNO</label>
+                    <select th:field="*{turno}" class="form-select border-2 border-dark rounded-0">
+                        <option value="DESAYUNO">Desayuno</option>
+                        <option value="COMIDA">Comida</option>
+                        <option value="CENA">Cena</option>
+                    </select>
+                </div>
+                <div class="col-md-8 mb-4">
+                    <label class="form-label small fw-bold">FECHA Y HORA PROGRAMADA</label>
+                    <input type="datetime-local" th:field="*{fechaHora}" class="form-control border-2 border-dark rounded-0" required>
+                </div>
+            </div>
+
+            <input type="hidden" th:field="*{estado}">
+
+            <div class="d-flex justify-content-between align-items-center mt-5">
+                <a th:href="@{/menus/lista}" class="text-dark small fw-bold text-decoration-none">← CANCELAR</a>
+                <button type="submit" class="btn btn-primary px-5 py-2">CONFIRMAR ASIGNACIÓN</button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

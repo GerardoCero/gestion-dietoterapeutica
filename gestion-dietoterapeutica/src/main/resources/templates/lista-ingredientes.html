@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold m-0 text-uppercase" style="letter-spacing: -1px;">Inventario de Insumos</h2>
+        <a th:href="@{/ingredientes/nuevo}" class="btn btn-primary px-4">AGREGAR INGREDIENTE</a>
+    </div>
+
+    <div class="card shadow-sm border-2 border-dark rounded-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+            <tr>
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3">NOMBRE DEL INGREDIENTE</th>
+                <th class="py-3">UNIDAD</th>
+                <th class="py-3 text-center">ACCIONES</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${ingredientes}">
+                <td class="py-3 px-4 text-muted" th:text="${i.idIngrediente}">ID</td>
+                <td class="py-3 fw-semibold" th:text="${i.nombre}">Nombre</td>
+                <td class="py-3" th:text="${i.unidadMedida}">Unidad</td>
+                <td class="text-center">
+                    <a th:href="@{/ingredientes/eliminar/{id}(id=${i.idIngrediente})}"
+                       class="btn btn-link text-danger p-0 fw-bold text-decoration-none"
+                       onclick="return confirm('¿Eliminar insumo? Se perderá del almacén.')">ELIMINAR</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section>
+    <div class="card p-5 border-2 border-dark rounded-0 shadow-sm">
+        <h2 class="fw-bold mb-4 text-uppercase" style="letter-spacing: -1px;">Creación de Platillo Terapéutico</h2>
+
+        <form th:action="@{/platillos/guardar}" th:object="${platillo}" method="post">
+            <input type="hidden" th:field="*{idPlatillo}">
+
+            <div class="mb-4">
+                <label class="form-label small fw-bold">NOMBRE DE LA RECETA / PLATILLO</label>
+                <input type="text" th:field="*{nombrePlatillo}" class="form-control border-2 border-dark rounded-0" placeholder="Ej. Dieta Blanda Pollo/Arroz" required>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold">CALORÍAS BASE (kcal)</label>
+                    <input type="number" step="0.1" th:field="*{caloriasBase}" class="form-control border-2 border-dark rounded-0">
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label small fw-bold">INGREDIENTES DEL ALMACÉN (Selección M:N)</label>
+                    <select th:field="*{ingredientes}" class="form-select border-2 border-dark rounded-0" multiple style="height: 120px;">
+                        <option th:each="ing : ${todosLosIngredientes}"
+                                th:value="${ing.idIngrediente}"
+                                th:text="${ing.nombre + ' (' + ing.unidadMedida + ')'}">
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-5">
+                <a th:href="@{/platillos/lista}" class="text-dark small fw-bold text-decoration-none">← CANCELAR Y REGRESAR</a>
+                <button type="submit" class="btn btn-primary px-5 py-2">REGISTRAR PLATILLO</button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>
